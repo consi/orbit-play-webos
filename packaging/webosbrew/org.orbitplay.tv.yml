@@ -27,5 +27,10 @@ description: |
   * Home network only. No HDR. A Bluetooth DualSense has no speaker, haptics channel or light bar on the TV.
 
   [Source and documentation](https://github.com/consi/orbit-play-webos)
-# screenshots:
-#   - https://… (suggested by the repository; a missing list is a warning)
+screenshots:
+  - url: https://box.jest.pro/orbitwebos/home.png
+    caption: Main menu
+  - url: https://box.jest.pro/orbitwebos/playback.png
+    caption: Playback settings
+  - url: https://box.jest.pro/orbitwebos/controller.png
+    caption: Controller check

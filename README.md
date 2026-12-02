@@ -6,6 +6,8 @@ jailbroken PS5 to the TV over PS Remote Play.
 It talks to the Orbit Play helper on the PS5 (protocol 3, version 0.8.1) and can start the helper
 for you. A DualSense paired with the TV over Bluetooth is supported.
 
+![The main menu of Orbit Play on the TV](docs/home.jpg)
+
 ## Requirements
 
 | Item | Requirement |
