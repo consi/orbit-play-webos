@@ -1,0 +1,6 @@
+build/
+build-host/
+dist/
+.deps/
+mise.local.toml
+assets/orbit-play.elf

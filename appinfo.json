@@ -1,0 +1,16 @@
+{
+  "id": "org.orbitplay.tv",
+  "version": "0.8.1",
+  "vendor": "Orbit Play LG port",
+  "type": "native",
+  "main": "orbitplay",
+  "title": "Orbit Play",
+  "appDescription": "Remote Play for a jailbroken PS5 running the Orbit Play helper",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#352334",
+  "bgColor": "#352334",
+  "resolution": "1920x1080",
+  "requiredMemory": 300,
+  "requiredPermissions": ["network.http", "network.https"]
+}

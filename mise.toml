@@ -1,0 +1,88 @@
+# Tools and tasks for Orbit Play LG. `mise install`, then `mise tasks` for the list.
+# Put your TV's address in mise.local.toml (not in git):  [env]  TV = "192.168.1.50"
+
+[tools]
+python = "3.12"
+cmake = "3.31"
+ninja = "1.12"
+
+[env]
+APP_ID = "org.orbitplay.tv"
+ORBIT_REPO_URL = "https://github.com/consi/orbit-play-webos" # for the links in the release manifest
+
+[tasks.setup]
+description = "One-time setup: build image, webOS SDK, dependencies, TV libraries"
+run = "scripts/setup.sh"
+
+[tasks.test]
+description = "Run the unit tests on this computer"
+run = [
+  "cmake -S . -B build-host -G Ninja -DORBIT_HOST_TESTS=ON -DCMAKE_BUILD_TYPE=Debug > /dev/null",
+  "cmake --build build-host",
+  "build-host/test_core",
+]
+
+[tasks.build]
+description = "Cross-compile the app for the TV"
+run = "scripts/build.sh"
+
+[tasks.check]
+description = "Check that the app imports only symbols proven to exist on a TV"
+depends = ["build"]
+run = "scripts/check-symbols.sh"
+
+[tasks.check-tv]
+description = "Prove the imports against your TV's libraries and update the list"
+depends = ["build"]
+run = "scripts/check-symbols.sh --update"
+
+[tasks.package]
+description = "Make the .ipk in dist/"
+depends = ["build"]
+run = "python3 scripts/package.py"
+
+[tasks.release]
+description = "Test, build, check and make the release files in dist/ (no TV needed after setup)"
+run = [
+  { task = "test" },
+  { task = "check" },
+  { task = "package" },
+]
+
+[tasks.install]
+description = "Install the .ipk on the TV"
+run = "scripts/tv.sh install"
+
+[tasks.launch]
+description = "Start the app on the TV"
+run = "scripts/tv.sh launch"
+
+[tasks.close]
+description = "Close the app on the TV"
+run = "scripts/tv.sh close"
+
+[tasks.deploy]
+description = "Test, build, check, package, install and start"
+run = [
+  { task = "test" },
+  { task = "check" },
+  { task = "package" },
+  { task = "install" },
+  { task = "launch" },
+]
+
+[tasks.log]
+description = "Print the app log from the TV"
+run = "scripts/tv.sh log"
+
+[tasks.follow]
+description = "Follow the app log on the TV"
+run = "scripts/tv.sh follow"
+
+[tasks.screenshot]
+description = "Save a screenshot of the TV to dist/screenshot.png"
+run = "scripts/tv.sh screenshot"
+
+[tasks.clean]
+description = "Remove build output"
+run = "rm -rf build build-host dist"

@@ -1,0 +1,65 @@
+# Tests and a TV build on every push and pull request. A version tag (0.8.1)
+# also publishes a release: the .ipk, its checksum and the Homebrew Channel manifest.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # A native SDK on the runner; scripts/lib.sh uses Docker when this is not set.
+  WEBOS_SDK: ${{ github.workspace }}/.deps/sdk/arm-webos-linux-gnueabi_sdk-buildroot
+  GH_TOKEN: ${{ github.token }}
+  ORBIT_REPO_URL: https://github.com/${{ github.repository }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - name: Protocol buffer tools (for libchiaki's generated code)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends protobuf-compiler
+          mise exec -- python -m pip install -q protobuf
+      - name: SDK and dependencies
+        uses: actions/cache@v4
+        with:
+          path: .deps
+          key: deps-${{ runner.os }}-${{ hashFiles('scripts/setup.sh') }}
+      - run: mise run setup
+      - run: mise run release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: |
+            dist/*.ipk
+            dist/SHA256SUMS
+            dist/*.manifest.json
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: dist
+      - name: The tag is the app's version
+        run: test "$(python3 -c "import json; print(json.load(open('appinfo.json'))['version'])")" = "$GITHUB_REF_NAME"
+      - name: Publish
+        run: |
+          awk -v v="$GITHUB_REF_NAME" '$0 == "## " v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/*.ipk dist/SHA256SUMS dist/*.manifest.json \
+            --title "Orbit Play for LG webOS $GITHUB_REF_NAME" --notes-file notes.md
