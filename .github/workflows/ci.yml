@@ -35,6 +35,17 @@ jobs:
           key: deps-${{ runner.os }}-${{ hashFiles('scripts/setup.sh') }}
       - run: mise run setup
       - run: mise run release
+      - name: webOS Homebrew package check
+        env:
+          TOOLBOX: v20261017-2d5a7b6 # webosbrew/dev-toolbox-cli release
+        run: |
+          gh release download "$TOOLBOX" -R webosbrew/dev-toolbox-cli -D /tmp/toolbox \
+            -p 'webosbrew-toolbox-ipk-verify_*_amd64.deb' -p 'webosbrew-toolbox-gen-manifest_*_amd64.deb' -p 'webosbrew-toolbox-fw-symbols_*_amd64.deb'
+          sudo apt-get install -y -q /tmp/toolbox/*.deb
+          dpkg -L webosbrew-toolbox-ipk-verify webosbrew-toolbox-gen-manifest webosbrew-toolbox-fw-symbols | grep -E 'bin/|share/' | head -40
+          webosbrew-ipk-verify --help || true
+          webosbrew-gen-manifest --help || true
+          webosbrew-ipk-verify dist/*.ipk
       - uses: actions/upload-artifact@v4
         with:
           name: release
