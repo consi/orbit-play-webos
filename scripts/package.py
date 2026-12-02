@@ -109,7 +109,7 @@ def release_files(info, ipk):
         'iconUri': f'{raw}/main/assets/largeIcon.png' if repo else 'largeIcon.png',
         'sourceUrl': repo, 'rootRequired': False,
         'ipkUrl': f'{repo}/releases/download/{info["version"]}/{ipk.name}' if repo else ipk.name,
-        'ipkHash': {'sha256': digest},
+        'ipkSize': ipk.stat().st_size, 'ipkHash': {'sha256': digest},
     }
     (OUT / f"{info['id']}.manifest.json").write_text(json.dumps(manifest, indent=2) + '\n')
     print(f'{OUT / "SHA256SUMS"}\n{OUT / (info["id"] + ".manifest.json")}')

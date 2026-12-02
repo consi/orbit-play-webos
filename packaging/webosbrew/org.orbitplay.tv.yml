@@ -1,0 +1,31 @@
+# Draft of packages/org.orbitplay.tv.yml for https://github.com/webosbrew/apps-repo
+title: Orbit Play
+iconUri: https://raw.githubusercontent.com/consi/orbit-play-webos/main/assets/largeIcon.png
+manifestUrl: https://github.com/consi/orbit-play-webos/releases/latest/download/org.orbitplay.tv.manifest.json
+category: game
+pool: main
+shortDescription: PS Remote Play for a jailbroken PS5 that runs the Orbit Play helper
+description: |
+  An [Orbit Play](https://github.com/saawant12/orbit-play-ps5) client for LG webOS TVs. It streams your own
+  jailbroken PS5 to the TV over PS Remote Play, on your home network.
+
+  ## Features
+
+  * Uses the Orbit Play 0.8.1 helper on the PS5, and can start it through Payload Manager or an ELF loader
+  * Finds PS5 consoles on the network; trust code and pairing from the TV
+  * Hardware decoding, 360p to 1080p, 30 or 60 fps, H.264 or HEVC
+  * DualSense by Bluetooth: buttons, sticks, triggers, touchpad, motion sensors, rumble
+  * Works with the TV remote and the Magic Remote pointer
+
+  ## Requirements
+
+  * A jailbroken PS5 with Payload Manager or an ELF loader, on the same network as the TV
+  * Tested on an LG OLED C5 with webOS 10.3.1
+
+  ## Limits
+
+  * Home network only. No HDR. A Bluetooth DualSense has no speaker, haptics channel or light bar on the TV.
+
+  [Source and documentation](https://github.com/consi/orbit-play-webos)
+# screenshots:
+#   - https://… (suggested by the repository; a missing list is a warning)
