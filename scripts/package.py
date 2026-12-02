@@ -81,6 +81,12 @@ def main():
                 entries.append((f'./{d}/', None, 0o755))
         mode = 0o755 if rel == 'orbitplay' else 0o644
         entries.append((f'./{base}/{rel}', Path(data_files[rel]).read_bytes(), mode))
+    # The package record that webOS tools (ares-package, the Homebrew verifier) expect beside the app.
+    package_dir = f'usr/palm/packages/{app_id}'
+    package_info = {'id': app_id, 'version': version, 'app': app_id, 'loc_name': info['title'],
+                    'vendor': info['vendor'], 'package_format_version': 2}
+    entries += [(f'./usr/palm/packages/', None, 0o755), (f'./{package_dir}/', None, 0o755),
+                (f'./{package_dir}/packageinfo.json', (json.dumps(package_info, indent=2) + '\n').encode(), 0o644)]
     data = tar_gz(entries)
     size = sum(len(e[1]) for e in entries if e[1] is not None)
     control = (f'Package: {app_id}\nVersion: {version}\nSection: misc\nPriority: optional\nArchitecture: arm\n'
