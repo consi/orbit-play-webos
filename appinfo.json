@@ -1,5 +1,5 @@
 {
-  "id": "org.orbitplay.tv",
+  "id": "io.github.consi.orbitplay",
   "version": "0.8.1",
   "vendor": "Orbit Play LG port",
   "type": "native",

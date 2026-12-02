@@ -40,7 +40,10 @@ static bool writable_dir(const char *dir)
 		if(*p == '/')
 		{
 			*p = 0;
-			mkdir(path, 0777);
+			// A folder this app makes for all apps (palm/data) stays open to the
+			// others, whatever the umask: each app runs as its own user.
+			if(mkdir(path, 0777) == 0)
+				chmod(path, 01777);
 			*p = '/';
 		}
 	mkdir(dir, 0700);

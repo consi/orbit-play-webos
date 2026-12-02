@@ -2,7 +2,7 @@
 # Source it; do not run it.
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 TV=${TV:-}
-APP_ID=${APP_ID:-org.orbitplay.tv}
+APP_ID=${APP_ID:-io.github.consi.orbitplay}
 IMAGE=${ORBIT_IMAGE:-orbit-lg-build}
 SDK_VOLUME=${ORBIT_SDK_VOLUME:-orbit-lg-sdk}
 

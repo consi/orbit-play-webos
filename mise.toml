@@ -9,7 +9,7 @@ node = "22"
 "npm:@webos-tools/cli" = "3" # ares-package
 
 [env]
-APP_ID = "org.orbitplay.tv"
+APP_ID = "io.github.consi.orbitplay"
 ORBIT_REPO_URL = "https://github.com/consi/orbit-play-webos" # for the links in the release manifest
 
 [tasks.setup]

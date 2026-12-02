@@ -24,7 +24,7 @@ Get the files from the [latest release](https://github.com/consi/orbit-play-webo
 - With webOS Dev Manager or `ares-install`: install the `.ipk` file. `SHA256SUMS` contains its
   checksum.
 - With webOS Homebrew Channel tools: use the manifest,
-  `https://github.com/consi/orbit-play-webos/releases/latest/download/org.orbitplay.tv.manifest.json`.
+  `https://github.com/consi/orbit-play-webos/releases/latest/download/io.github.consi.orbitplay.manifest.json`.
 
 ## Build and install
 
@@ -141,8 +141,8 @@ stops when the list is long. The app removes the pictures that the frame does no
 | File | Storage | Contents |
 | --- | --- | --- |
 | `/tmp/orbitplay.log`, `/tmp/orbitplay.log.1` | RAM | The app log and the log before it. Each has a maximum of 256 KiB. |
-| `/media/developer/apps/usr/palm/data/org.orbitplay.tv/state.json` | Flash | Settings, trust keys and pairings. The app writes it only when the contents change. An update does not remove it. |
-| `/media/developer/apps/usr/palm/data/org.orbitplay.tv/picture-mode` | Flash | Your picture mode, during a stream only |
+| `/media/developer/apps/usr/palm/data/io.github.consi.orbitplay/state.json` | Flash | Settings, trust keys and pairings. The app writes it only when the contents change. An update does not remove it. |
+| `/media/developer/apps/usr/palm/data/io.github.consi.orbitplay/picture-mode` | Flash | Your picture mode, during a stream only |
 
 ## Limits
 

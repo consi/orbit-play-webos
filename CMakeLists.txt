@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-set(ORBIT_APP_ID "org.orbitplay.tv" CACHE STRING "webOS application id")
+set(ORBIT_APP_ID "io.github.consi.orbitplay" CACHE STRING "webOS application id")
 set(ORBIT_VERSION "0.8.1" CACHE STRING "Orbit Play product version this port speaks to")
 set(ORBIT_WARNINGS -Wall -Wextra -Wshadow -Wno-unused-parameter -Wno-missing-field-initializers -Wno-format-truncation)
 set(ORBIT_DEFINES ORBIT_APP_ID="${ORBIT_APP_ID}" ORBIT_VERSION="${ORBIT_VERSION}" _GNU_SOURCE)

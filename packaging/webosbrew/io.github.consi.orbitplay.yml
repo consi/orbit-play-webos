@@ -1,7 +1,7 @@
-# Draft of packages/org.orbitplay.tv.yml for https://github.com/webosbrew/apps-repo
+# Draft of packages/io.github.consi.orbitplay.yml for https://github.com/webosbrew/apps-repo
 title: Orbit Play
 iconUri: https://raw.githubusercontent.com/consi/orbit-play-webos/main/assets/largeIcon.png
-manifestUrl: https://github.com/consi/orbit-play-webos/releases/latest/download/org.orbitplay.tv.manifest.json
+manifestUrl: https://github.com/consi/orbit-play-webos/releases/latest/download/io.github.consi.orbitplay.manifest.json
 category: game
 pool: main
 shortDescription: PS Remote Play for a jailbroken PS5 that runs the Orbit Play helper
